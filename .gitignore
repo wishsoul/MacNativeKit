@@ -9,3 +9,6 @@ xcuserdata/
 # Local planning/reference inputs, not part of the published Swift package.
 MacNativeKit prompt
 openui-main/
+
+# Local prompt inputs.
+Prompt-docs/

@@ -32,7 +32,7 @@ public struct MNKLibrary: Equatable, Sendable {
                 continue
             }
 
-            guard prop.type.accepts(actualType) else {
+            guard accepts(expected: prop.type, actual: actualType) else {
                 throw MNKValidationError.invalidArgumentType(
                     component: spec.name,
                     prop: prop.name,
@@ -40,6 +40,23 @@ public struct MNKLibrary: Equatable, Sendable {
                     actual: actualType
                 )
             }
+        }
+    }
+
+    private func accepts(expected: MNKValueType, actual: MNKValueType) -> Bool {
+        switch (expected, actual) {
+        case (.any, _):
+            return true
+        case (_, .any):
+            return true
+        case (_, .null):
+            return expected == .null
+        case let (.component(expectedName), .component(actualName)):
+            return expectedName == actualName || component(named: actualName)?.families.contains(expectedName) == true
+        case let (.array(expectedElement), .array(actualElement)):
+            return accepts(expected: expectedElement, actual: actualElement)
+        default:
+            return expected == actual
         }
     }
 }

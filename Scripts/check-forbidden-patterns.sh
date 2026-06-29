@@ -39,6 +39,26 @@ if grep -RInE 'import AppKit|NSApplication|NSStatusItem' "$ROOT_DIR/Examples" >/
   failed=1
 fi
 
+example_patterns=(
+  'NavigationSplitView'
+  'List\(selection:'
+  'Toggle\('
+  'Button\('
+  'Picker\('
+  'TextField\('
+  'NSS'
+  'NSPasteboard'
+  'SwiftData'
+)
+
+for pattern in "${example_patterns[@]}"; do
+  if grep -RInE "$pattern" "$ROOT_DIR/Examples" >/tmp/mnk-forbidden-match.txt; then
+    echo "Forbidden direct UI or app behavior found in Examples: $pattern"
+    cat /tmp/mnk-forbidden-match.txt
+    failed=1
+  fi
+done
+
 rm -f /tmp/mnk-forbidden-match.txt
 
 if [[ "$failed" -ne 0 ]]; then

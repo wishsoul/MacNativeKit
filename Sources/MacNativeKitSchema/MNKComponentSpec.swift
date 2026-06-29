@@ -3,12 +3,14 @@ public struct MNKComponentSpec: Equatable, Sendable {
     public let description: String
     public let props: [MNKPropSpec]
     public let rendererID: String
+    public let families: [String]
 
-    public init(name: String, description: String, props: [MNKPropSpec], rendererID: String) {
+    public init(name: String, description: String, props: [MNKPropSpec], rendererID: String, families: [String] = []) {
         self.name = name
         self.description = description
         self.props = props
         self.rendererID = rendererID
+        self.families = families
     }
 }
 

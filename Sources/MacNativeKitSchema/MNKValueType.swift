@@ -30,7 +30,7 @@ public indirect enum MNKValueType: Equatable, Sendable, CustomStringConvertible 
         case (_, .null):
             self == .null
         case let (.component(expected), .component(actual)):
-            expected == actual || expected == "SettingsRow"
+            expected == actual
         case let (.array(expected), .array(actual)):
             expected.accepts(actual)
         default:

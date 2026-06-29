@@ -4,10 +4,12 @@ import MacNativeKitSchema
 public struct MNKRenderContext {
     public let library: MNKLibrary
     public let document: MNKDocument
+    public let actionRegistry: MNKActionRegistry
 
-    public init(library: MNKLibrary, document: MNKDocument) {
+    public init(library: MNKLibrary, document: MNKDocument, actionRegistry: MNKActionRegistry = MNKActionRegistry()) {
         self.library = library
         self.document = document
+        self.actionRegistry = actionRegistry
     }
 
     public func resolve(_ value: MNKValue, stack: [String] = []) throws -> MNKValue {

@@ -27,6 +27,15 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(library.component(named: "SettingsScene")?.props.first?.name, "sections")
     }
 
+    func testV02LibraryIncludesSurfaceComponents() {
+        let library = MNKNativeMacLibrary.v02
+
+        XCTAssertNotNil(library.component(named: "SettingsWindow"))
+        XCTAssertNotNil(library.component(named: "MenuBar"))
+        XCTAssertNotNil(library.component(named: "FloatingPanel"))
+        XCTAssertNotNil(library.component(named: "HotKeyRecorderRow"))
+    }
+
     func testUnknownComponentReturnsNil() {
         XCTAssertNil(MNKNativeMacLibrary.settings.component(named: "WebCard"))
     }
@@ -51,5 +60,32 @@ final class LibraryTests: XCTestCase {
         let spec = try XCTUnwrap(library.component(named: "SettingsSection"))
 
         XCTAssertNoThrow(try library.validateArguments([.string, .array(.any)], for: spec))
+    }
+
+    func testRegisteredComponentFamilyMatchesTypedComponentProp() throws {
+        var builder = MNKLibraryBuilder(rootComponentName: "Root")
+        builder.register(
+            MNKComponentSpec(
+                name: "Root",
+                description: "Root",
+                props: [
+                    MNKPropSpec(name: "items", type: .array(.component("ItemFamily")))
+                ],
+                rendererID: "root"
+            )
+        )
+        builder.register(
+            MNKComponentSpec(
+                name: "CustomItem",
+                description: "Custom item",
+                props: [],
+                rendererID: "customItem",
+                families: ["ItemFamily"]
+            )
+        )
+        let library = builder.build()
+        let spec = try XCTUnwrap(library.component(named: "Root"))
+
+        XCTAssertNoThrow(try library.validateArguments([.array(.component("CustomItem"))], for: spec))
     }
 }

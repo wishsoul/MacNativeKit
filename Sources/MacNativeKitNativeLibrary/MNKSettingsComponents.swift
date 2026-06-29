@@ -34,7 +34,8 @@ public enum MNKSettingsComponents {
                     MNKPropSpec(name: "description", type: .string, isOptional: true, description: "Optional helper text"),
                     MNKPropSpec(name: "value", type: .boolean, description: "Toggle state")
                 ],
-                rendererID: "toggleRow"
+                rendererID: "toggleRow",
+                families: ["SettingsRow"]
             )
         )
 
@@ -45,9 +46,11 @@ public enum MNKSettingsComponents {
                 props: [
                     MNKPropSpec(name: "title", type: .string, description: "Row title"),
                     MNKPropSpec(name: "description", type: .string, isOptional: true, description: "Optional helper text"),
-                    MNKPropSpec(name: "buttonTitle", type: .string, description: "Button label")
+                    MNKPropSpec(name: "buttonTitle", type: .string, description: "Button label"),
+                    MNKPropSpec(name: "action", type: .string, isOptional: true, description: "Optional action id")
                 ],
-                rendererID: "buttonRow"
+                rendererID: "buttonRow",
+                families: ["SettingsRow"]
             )
         )
 
@@ -61,7 +64,8 @@ public enum MNKSettingsComponents {
                     MNKPropSpec(name: "options", type: .array(.string), description: "Picker options"),
                     MNKPropSpec(name: "selected", type: .string, description: "Selected option")
                 ],
-                rendererID: "pickerRow"
+                rendererID: "pickerRow",
+                families: ["SettingsRow"]
             )
         )
 
@@ -74,7 +78,8 @@ public enum MNKSettingsComponents {
                     MNKPropSpec(name: "description", type: .string, isOptional: true, description: "Optional helper text"),
                     MNKPropSpec(name: "value", type: .number, description: "Slider value")
                 ],
-                rendererID: "sliderRow"
+                rendererID: "sliderRow",
+                families: ["SettingsRow"]
             )
         )
 
@@ -86,7 +91,8 @@ public enum MNKSettingsComponents {
                     MNKPropSpec(name: "title", type: .string, description: "Row title"),
                     MNKPropSpec(name: "description", type: .string, isOptional: true, description: "Optional helper text")
                 ],
-                rendererID: "textRow"
+                rendererID: "textRow",
+                families: ["SettingsRow"]
             )
         )
 
@@ -97,7 +103,8 @@ public enum MNKSettingsComponents {
                 props: [
                     MNKPropSpec(name: "text", type: .string, description: "Footer copy")
                 ],
-                rendererID: "footerText"
+                rendererID: "footerText",
+                families: ["SettingsRow"]
             )
         )
     }

@@ -9,4 +9,8 @@ final class DesignTokenTests: XCTestCase {
     func testRowHeightToken() {
         XCTAssertEqual(MNKLayoutMetrics.rowHeight, 36)
     }
+
+    func testSettingsSidebarMaxWidthToken() {
+        XCTAssertEqual(MNKLayoutMetrics.settingsSidebarMaxWidth, 220)
+    }
 }

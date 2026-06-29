@@ -32,12 +32,12 @@ let package = Package(
                 "MacNativeKitShell"
             ]
         ),
-        .target(name: "MacNativeKitLang"),
+        .target(name: "MacNativeKitLang", dependencies: ["MacNativeKitSchema"]),
         .target(name: "MacNativeKitSchema"),
-        .target(name: "MacNativeKitPrompt", dependencies: ["MacNativeKitSchema"]),
+        .target(name: "MacNativeKitPrompt", dependencies: ["MacNativeKitSchema", "MacNativeKitRenderer"]),
         .target(name: "MacNativeKitDesign"),
         .target(name: "MacNativeKitMaterial", dependencies: ["MacNativeKitDesign"]),
-        .target(name: "MacNativeKitShell"),
+        .target(name: "MacNativeKitShell", dependencies: ["MacNativeKitRenderer"]),
         .target(name: "MacNativeKitNativeLibrary", dependencies: ["MacNativeKitSchema"]),
         .target(
             name: "MacNativeKitRenderer",
@@ -49,9 +49,9 @@ let package = Package(
                 "MacNativeKitMaterial"
             ]
         ),
-        .testTarget(name: "MacNativeKitLangTests", dependencies: ["MacNativeKitLang"]),
+        .testTarget(name: "MacNativeKitLangTests", dependencies: ["MacNativeKitLang", "MacNativeKitNativeLibrary"]),
         .testTarget(name: "MacNativeKitSchemaTests", dependencies: ["MacNativeKitSchema", "MacNativeKitNativeLibrary"]),
-        .testTarget(name: "MacNativeKitPromptTests", dependencies: ["MacNativeKitPrompt", "MacNativeKitNativeLibrary"]),
+        .testTarget(name: "MacNativeKitPromptTests", dependencies: ["MacNativeKitPrompt", "MacNativeKitNativeLibrary", "MacNativeKitRenderer"]),
         .testTarget(name: "MacNativeKitRendererTests", dependencies: ["MacNativeKitRenderer", "MacNativeKitNativeLibrary"]),
         .testTarget(name: "MacNativeKitDesignTests", dependencies: ["MacNativeKitDesign"])
     ]

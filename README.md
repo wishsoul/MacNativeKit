@@ -6,14 +6,18 @@ MacNativeKit is not a generic SwiftUI component library and is not a React OpenU
 
 ## Status
 
-MacNativeKit v0.1 is a minimal vertical runtime slice:
+MacNativeKit v0.2 is a multi-surface native runtime slice:
 
 - SwiftPM package with no third-party dependencies.
 - DSL lexer and parser for assignments, component calls, strings, numbers, booleans, null, arrays, objects, references, forward references, and `root`.
 - Component schema and library registration.
 - Prompt generator derived from registered components.
 - Native settings renderer using SwiftUI controls.
-- Design tokens, material placeholders, shell placeholders, docs, tests, and a PastePop settings reference DSL.
+- SettingsWindow, MenuBar, and FloatingPanel DSL surfaces.
+- Surface manifests for menu bar and floating panel preview-first behavior.
+- Renderer diagnostics and correction prompt generation.
+- Action routing through `MNKActionRegistry`.
+- Design tokens, material placeholders, shell placeholders, docs, tests, and PastePop reference DSL.
 
 The package currently targets `.macOS(.v26)` because the local Swift 6.3 toolchain accepts the macOS 26 platform symbol. macOS 26-only native APIs should still be added behind availability guards in future work.
 
@@ -96,12 +100,10 @@ Material and shell APIs exist as boundary placeholders:
 
 They intentionally do not implement production window management, status items, floating panel placement, global hotkeys, or macOS 26 glass behavior yet.
 
-## v0.2 Roadmap
+## v0.3 Roadmap
 
-- Expand schema validation with richer component-family constraints.
-- Add renderer extension points without exposing arbitrary SwiftUI generation to agents.
-- Add real macOS 26 material implementations behind availability guards.
-- Add menu bar and floating panel component families.
+- Add production AppKit shell consumers for menu bar and floating panel manifests.
+- Add real hotkey runtime integration behind the action registry.
 - Add streaming-friendly partial DSL parsing.
-- Add stronger diagnostics for schema mismatch and unresolved references.
-- Add a real PastePop integration package that consumes DSL without embedding PastePop business logic here.
+- Add richer renderer extension points without exposing arbitrary SwiftUI generation to agents.
+- Add real macOS 26 material implementations behind availability guards.
