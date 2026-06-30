@@ -1,0 +1,38 @@
+{
+  "buildID" : "deterministic",
+  "entries" : [
+    {
+      "buildID" : "deterministic",
+      "contentHash" : "a3f5e9032346ee3c",
+      "designProfileID" : "pastepop.reference",
+      "generatorVersion" : "v0.3-codegen-contract",
+      "outputFilePath" : "Examples/PastePopReference/Generated/PastePopSettingsView.generated.swift",
+      "sourceDSLPath" : "Examples/PastePopReference/DSL/PastePopSettings.dsl"
+    },
+    {
+      "buildID" : "deterministic",
+      "contentHash" : "53bce4740dd404f3",
+      "designProfileID" : "pastepop.reference",
+      "generatorVersion" : "v0.3-codegen-contract",
+      "outputFilePath" : "Examples/PastePopReference/Generated/PastePopMenuBar.generated.swift",
+      "sourceDSLPath" : "Examples/PastePopReference/DSL/PastePopMenuBar.dsl"
+    },
+    {
+      "buildID" : "deterministic",
+      "contentHash" : "3db67e5c7972e25a",
+      "designProfileID" : "pastepop.reference",
+      "generatorVersion" : "v0.3-codegen-contract",
+      "outputFilePath" : "Examples/PastePopReference/Generated/PastePopHistoryPanel.generated.swift",
+      "sourceDSLPath" : "Examples/PastePopReference/DSL/PastePopHistoryPanel.dsl"
+    },
+    {
+      "buildID" : "deterministic",
+      "contentHash" : "821d896dedd5c82b",
+      "designProfileID" : "pastepop.reference",
+      "generatorVersion" : "v0.3-codegen-contract",
+      "outputFilePath" : "Examples/PastePopReference/Generated/PastePopSurfaceManifest.generated.swift",
+      "sourceDSLPath" : "Examples/PastePopReference/DSL/PastePopHistoryPanel.dsl"
+    }
+  ],
+  "generatorVersion" : "v0.3-codegen-contract"
+}

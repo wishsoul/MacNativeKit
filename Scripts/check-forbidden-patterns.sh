@@ -2,62 +2,72 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCAN_PATHS=("$ROOT_DIR/Sources" "$ROOT_DIR/Examples")
+
+if [[ -n "${MNK_FORBIDDEN_SCAN_ROOTS:-}" ]]; then
+  IFS=':' read -r -a SCAN_ROOTS <<< "$MNK_FORBIDDEN_SCAN_ROOTS"
+else
+  SCAN_ROOTS=("$ROOT_DIR/Sources" "$ROOT_DIR/Examples")
+fi
 
 patterns=(
+  'NavigationSplitView'
+  'List\(selection:'
+  'Toggle\('
+  'Picker\('
+  'Slider\('
+  'Button\('
+  'TextField\('
+  'Form\('
+  '(^|[^[:alnum:]_])Section\('
+  'RoundedRectangle'
+  'Capsule'
   'Color\.gray\.opacity'
   'Color\.black\.opacity'
-  '\.fill\(\.black\.opacity'
-  '\.fill\(\.gray\.opacity'
-  'NSStatusBar\.system\.statusItem'
-  'NSPanel\('
-  'NSWindow\('
-  '\.frame\(width: 180'
-  '\.frame\(width: 220'
-  '\.frame\(width: 240'
+  'Material\.ultraThin'
+  '(^|[^[:alnum:]_])NSWindow([^[:alnum:]_]|$)'
+  '(^|[^[:alnum:]_])NSPanel([^[:alnum:]_]|$)'
+  '(^|[^[:alnum:]_])NSStatusItem([^[:alnum:]_]|$)'
 )
 
 failed=0
 
-for pattern in "${patterns[@]}"; do
-  if grep -RInE "$pattern" "${SCAN_PATHS[@]}" >/tmp/mnk-forbidden-match.txt; then
-    echo "Forbidden pattern found: $pattern"
+is_exempt() {
+  local file="$1"
+  local rel="${file#$ROOT_DIR/}"
+
+  case "$rel" in
+    Sources/MacNativeKitShell/*) return 0 ;;
+    Sources/MacNativeKitCodegen/*) return 0 ;;
+    Sources/MacNativeKitContracts/*) return 0 ;;
+    Sources/MacNativeKitNativeLibrary/*) return 0 ;;
+    Sources/MacNativeKitRuntime/*) return 0 ;;
+    Sources/MacNativeKitRenderer/*) return 0 ;;
+    Tests/*) return 0 ;;
+    */Generated/*) return 0 ;;
+  esac
+
+  return 1
+}
+
+while IFS= read -r file; do
+  if is_exempt "$file"; then
+    continue
+  fi
+
+  for pattern in "${patterns[@]}"; do
+    if grep -nE "$pattern" "$file" >/tmp/mnk-forbidden-match.txt; then
+      echo "Forbidden pattern found in ${file#$ROOT_DIR/}: $pattern"
+      cat /tmp/mnk-forbidden-match.txt
+      failed=1
+    fi
+  done
+
+  if [[ "$file" == "$ROOT_DIR"/Examples/* ]] && grep -nE 'import AppKit|NSApplication|NSPasteboard|SwiftData|NSStatusItem' "$file" >/tmp/mnk-forbidden-match.txt; then
+    echo "Forbidden direct app behavior found in ${file#$ROOT_DIR/}"
     cat /tmp/mnk-forbidden-match.txt
     failed=1
   fi
-done
-
-if grep -RInE 'Settings[[:space:]]*\{' "$ROOT_DIR/Examples" >/tmp/mnk-forbidden-match.txt; then
-  echo "Forbidden direct SwiftUI settings page found in Examples"
-  cat /tmp/mnk-forbidden-match.txt
-  failed=1
-fi
-
-if grep -RInE 'import AppKit|NSApplication|NSStatusItem' "$ROOT_DIR/Examples" >/tmp/mnk-forbidden-match.txt; then
-  echo "Forbidden direct AppKit shell found in Examples"
-  cat /tmp/mnk-forbidden-match.txt
-  failed=1
-fi
-
-example_patterns=(
-  'NavigationSplitView'
-  'List\(selection:'
-  'Toggle\('
-  'Button\('
-  'Picker\('
-  'TextField\('
-  'NSS'
-  'NSPasteboard'
-  'SwiftData'
-)
-
-for pattern in "${example_patterns[@]}"; do
-  if grep -RInE "$pattern" "$ROOT_DIR/Examples" >/tmp/mnk-forbidden-match.txt; then
-    echo "Forbidden direct UI or app behavior found in Examples: $pattern"
-    cat /tmp/mnk-forbidden-match.txt
-    failed=1
-  fi
-done
+done < <(find "${SCAN_ROOTS[@]}" -type f -name '*.swift' | sort)
 
 rm -f /tmp/mnk-forbidden-match.txt
 

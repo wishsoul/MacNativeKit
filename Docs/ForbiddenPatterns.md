@@ -1,18 +1,36 @@
 # Forbidden Patterns
 
-The script `Scripts/check-forbidden-patterns.sh` scans `Sources` and `Examples` for patterns that would bypass the runtime or fake native UI.
+`Scripts/check-forbidden-patterns.sh` prevents manual contracted UI and direct shell work from entering consumer examples.
 
-Forbidden examples include:
+Forbidden in manual source/examples:
 
+- `NavigationSplitView`
+- `List(selection:`
+- `Toggle(`
+- `Picker(`
+- `Slider(`
+- `Button(`
+- `TextField(`
+- `Form(`
+- `Section(`
+- `RoundedRectangle`
+- `Capsule`
 - `Color.gray.opacity`
 - `Color.black.opacity`
-- `.fill(.black.opacity`
-- `.fill(.gray.opacity`
-- `NSStatusBar.system.statusItem`
-- `NSPanel(`
-- `NSWindow(`
-- Hard-coded `.frame(width: 180|220|240)`
-- Direct SwiftUI settings pages in `Examples`
-- Direct AppKit shell creation in `Examples`
+- `Material.ultraThin`
+- `NSWindow`
+- `NSPanel`
+- `NSStatusItem`
 
-Use design tokens, material boundaries, shell placeholders, and the renderer instead.
+Allowed owner paths:
+
+- `Sources/MacNativeKitShell/`
+- `Sources/MacNativeKitCodegen/`
+- `Sources/MacNativeKitContracts/`
+- `Sources/MacNativeKitNativeLibrary/`
+- `Sources/MacNativeKitRuntime/`
+- `Sources/MacNativeKitRenderer/`
+- `Tests/`
+- `Generated/`
+
+Generated code must still pass `Scripts/check-generated-code.sh`, which checks headers, stable manifest hashes, profile-token references, and forbidden fake style patterns.

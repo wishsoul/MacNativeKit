@@ -1,23 +1,11 @@
 # Agent Policy
 
-Agents building on MacNativeKit must output DSL, not SwiftUI or AppKit. Components must be registered before use. Examples must route through parser, schema, and renderer.
+MacNativeKit Agent Policy v0.3:
 
-Forbidden agent output:
+Agents edit DSL / UI Spec, not arbitrary SwiftUI. Generated SwiftUI/AppKit source is committed under `Generated/` and must not be manually edited.
 
-- SwiftUI source.
-- AppKit source.
-- HTML.
-- JSON UI.
-- CSS.
-- Fake glass.
-- Unregistered components.
-- Named arguments.
-- Web-style macOS settings cards.
+Agents may edit DSL files, tests, documentation, parser code, contract code, design profile code, runtime preview code, and codegen implementation.
 
-Preferred output:
+Agents may not manually create contracted UI in examples, directly instantiate AppKit shell objects outside `MacNativeKitShell`, add arbitrary visual constants, add fake native controls, or create custom switches, fake sidebars, fake glass, web-style cards, or hand-built settings rows.
 
-```text
-root = SettingsScene([general])
-general = SettingsSection("General", [launchAtLogin])
-launchAtLogin = ToggleRow("Launch at Login", "Open automatically", true)
-```
+If a UI capability is missing, add or extend a component contract first. If a visual change is needed, update the design profile and snapshot first. If a native behavior is needed, add it through Shell or Codegen.

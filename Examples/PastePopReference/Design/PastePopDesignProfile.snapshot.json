@@ -1,0 +1,41 @@
+{
+  "profile" : {
+    "controls" : {
+      "buttonMinHeight" : 28,
+      "rowControlMinWidth" : 160,
+      "settingsRowHeight" : 36,
+      "sliderLowerBound" : 0,
+      "sliderUpperBound" : 100
+    },
+    "icons" : {
+      "historyDefault" : "clock",
+      "privacyDefault" : "hand.raised",
+      "settingsDefault" : "gearshape"
+    },
+    "id" : "pastepop.reference",
+    "layout" : {
+      "floatingPanelWidth" : 420,
+      "settingsContentMinWidth" : 520,
+      "settingsSidebarWidth" : 200
+    },
+    "motion" : {
+      "reduceMotionFallback" : true,
+      "response" : "native"
+    },
+    "spacing" : {
+      "settingsContentPadding" : 32,
+      "settingsRowSpacing" : 8,
+      "settingsSectionSpacing" : 28
+    },
+    "surfaces" : {
+      "floatingPanel" : "hud",
+      "menuBar" : "statusItem",
+      "settingsWindow" : "native"
+    },
+    "typography" : {
+      "settingsFootnote" : "footnote",
+      "settingsLabel" : "body",
+      "settingsTitle" : "title2.semibold"
+    }
+  }
+}
